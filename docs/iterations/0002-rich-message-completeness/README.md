@@ -1,6 +1,6 @@
 # 0002. Чтение RichMessage без скрытых потерь
 
-**Статус: проект спецификации, не реализовано.** Основание: [ADR-0001](../../decisions/0001-mcp-server.md). Целевой сервер — `saksonovdev/telegram-mcp`. Не расширяем временный Bridge в `tg-aitool`.
+**Статус: реализован режим markdown для get_messages, проверка на устройстве отдельно.** Основание: [ADR-0001](../../decisions/0001-mcp-server.md). Целевой сервер — `saksonovdev/telegram-mcp`. Не расширяем временный Bridge в `tg-aitool`.
 
 1. [Исходное поведение и границы](specification.md)
 2. [Инвентаризация схемы и матрица](coverage.md)
