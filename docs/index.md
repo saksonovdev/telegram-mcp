@@ -33,3 +33,5 @@ Scope which chats, folders, and MCP tools your client can use.
 
 </section>
 </div>
+
+[Итерация 0002 — проект спецификации чтения RichMessage](iterations/0002-rich-message-completeness/README.md)
