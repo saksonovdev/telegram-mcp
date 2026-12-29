@@ -1,5 +1,7 @@
 # Telegram MCP documentation
 
+[TG_AITool: где реализуется MCP-сервер (ADR-0001)](decisions/0001-mcp-server.md)
+
 <div class="docs-intro" markdown="1">
 
 Connect your MCP client to Telegram. Read and search conversations, send messages, and work with files and media.
@@ -31,3 +33,5 @@ Scope which chats, folders, and MCP tools your client can use.
 
 </section>
 </div>
+
+[Итерация 0002 — проект спецификации чтения RichMessage](iterations/0002-rich-message-completeness/README.md)
