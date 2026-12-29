@@ -84,3 +84,31 @@ def test_node_boundaries(extra):
         node = t.TextConcat([node])
     blocks[:] = [t.PageBlockParagraph(node)]
     assert run()["truncated"] == (extra > 0)
+
+
+@pytest.mark.asyncio
+async def test_bad_mode_before_allowlist_lookup(client, monkeypatch):
+    lookup = AsyncMock()
+    monkeypatch.setattr(runtime, "is_chat_allowlist_enabled", lambda: True)
+    monkeypatch.setattr(runtime, "is_chat_allowed", lambda *a: False)
+    monkeypatch.setattr(runtime, "resolve_entity", lookup)
+    assert "rich_format" in await messages.get_messages("example_user", rich_format="bad")
+    lookup.assert_not_awaited()
+    client.get_messages.assert_not_awaited()
+
+
+def test_fence_after_cleanup():
+    pre = t.PageBlockPreformatted(t.TextPlain("a\n``\x00`\nb"), "py")
+    result = render_rich(SimpleNamespace(rich_message=t.RichMessage([pre], [], [])))
+    assert result["text"] == "````py\na\n```\nb\n````"
+
+
+def test_countdown_and_author():
+    items = [t.PageListOrderedItemText(t.TextPlain(x)) for x in ("A", "B")]
+    blocks = [
+        t.PageBlockOrderedList(items, reversed=True, start=2),
+        t.PageBlockAuthorDate(t.TextPlain("Alice"), 0),
+    ]
+    result = render_rich(SimpleNamespace(rich_message=t.RichMessage(blocks, [], [])))
+    assert "2. A\n1. B" in result["text"]
+    assert "Alice" in result["text"] and result["partial"]

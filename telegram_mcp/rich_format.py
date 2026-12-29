@@ -128,14 +128,18 @@ class _Writer:
             return field("name")
         if k == "PageBlockPreformatted":
             body = field("text")
+            body = sanitize_user_content(body, max_length=LIMIT, preserve_layout=True)
             fence = _fence(body, 3)
             lang = re.sub("[^A-Za-z0-9_+.-]", "", (n.language or "")[:48])
             return f"{fence}{lang}\n{body}\n{fence}"
         if k in ("PageBlockList", "PageBlockOrderedList"):
             lines = []
-            start = getattr(n, "start", None) or 1
+            step = -1 if getattr(n, "reversed", False) else 1
+            start = getattr(n, "start", None)
+            if start is None:
+                start = len(n.items) if step < 0 else 1
             for i, body in enumerate(self.children(n.items, d)):
-                prefix = "- " if k == "PageBlockList" else f"{start+i}. "
+                prefix = "- " if k == "PageBlockList" else f"{start+i*step}. "
                 lines.append(prefix + body.replace("\n", "\n" + " " * len(prefix)))
             return "\n".join(lines)
         if k in (
@@ -177,7 +181,21 @@ class _Writer:
             return fields("cover", "items", "caption", "text", "credit")
         marker = self.unsupported(k)
         return (
-            marker + " " + fields("title", "text", "alt", "source", "caption", "blocks", "items")
+            marker
+            + " "
+            + fields(
+                "title",
+                "subtitle",
+                "author",
+                "text",
+                "alt",
+                "source",
+                "caption",
+                "credit",
+                "blocks",
+                "items",
+                "old_text",
+            )
         ).rstrip()
 
 
