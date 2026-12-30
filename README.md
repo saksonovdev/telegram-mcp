@@ -156,3 +156,5 @@ Build the searchable tool reference from the registered tools with `uv run --loc
 ## Contributors
 
 [![Telegram MCP contributors](https://contrib.rocks/image?repo=chigwell/telegram-mcp)](https://github.com/chigwell/telegram-mcp/graphs/contributors)
+
+[План выпусков](ROADMAP.md) · [Изменения](CHANGELOG.md)
