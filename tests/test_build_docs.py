@@ -1,5 +1,6 @@
 """Check the reference as Markdown without requiring MkDocs or a Telegram account."""
 
+from html import unescape
 import json
 from pathlib import Path
 import shutil
@@ -49,5 +50,19 @@ def test_reference_preserves_guide_and_displays_html_examples(tmp_path, builder)
 
 def test_index_escapes_incomplete_code_spans(builder):
     tool = {"description": "Use ``<a> &\n<b>`` then \\`<i>\\`."}
-    assert builder.tool_description(tool, summary=True) == "Use ``&lt;a&gt; &amp;"
+    summary = MarkdownIt().render(builder.tool_description(tool, summary=True))
+    assert "&lt;a&gt; &amp;" in summary
+    assert unescape(summary).strip() == "<p>Use ``<a> &</p>"
     assert builder.tool_description(tool) == "Use ``<a> &\n<b>`` then \\`&lt;i&gt;\\`."
+
+
+def test_unmatched_backticks_do_not_hide_html_or_consume_the_next_paragraph(builder):
+    tool = {"description": "A stray ` and <b>text</b>.\n  \nThen `<i>` and ``<first_root>``."}
+    html = MarkdownIt().render(builder.tool_description(tool))
+    assert "&lt;b&gt;text&lt;/b&gt;" in html
+    assert "<code>&lt;i&gt;</code> and <code>&lt;first_root&gt;</code>" in html
+
+    # Python-Markdown can interpret part of a longer opening run as a delimiter.
+    mismatch = builder.tool_description({"description": "Incomplete ``<b>`."})
+    assert "`" not in mismatch
+    assert unescape(mismatch) == "Incomplete ``<b>`."
