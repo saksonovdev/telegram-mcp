@@ -49,11 +49,25 @@ def json_block(schema: dict[str, Any]) -> str:
     return "````json\n" + json.dumps(schema, indent=2, ensure_ascii=False) + "\n````"
 
 
-def tool_description(tool: dict[str, Any]) -> str:
-    # Show Telegram HTML examples and <placeholders> literally. Markdown
-    # already escapes the contents of inline code such as `<first_root>`.
-    parts = cleandoc(tool.get("description", "")).split("`")
-    return "`".join(part if i % 2 else escape(part, quote=False) for i, part in enumerate(parts))
+# Markdown escapes code spans itself. Only a complete pair of backtick
+# runs of the same length protects its contents from HTML escaping here.
+DESCRIPTION_TOKEN = re.compile(
+    r"""
+    \\[\\`]                      # Escaped backslash or backtick
+    | (?<!`)(?P<ticks>`+)(?!`)   # Opening delimiter
+      .*? (?<!`)(?P=ticks)(?!`)  # Matching closing delimiter
+    | (?P<html>[&<>])
+    """,
+    re.VERBOSE | re.DOTALL,
+)
+
+
+def tool_description(tool: dict[str, Any], *, summary: bool = False) -> str:
+    text = cleandoc(tool.get("description", ""))
+    if summary:
+        # A span closed on a later line is incomplete in the one-line index.
+        text = text.partition("\n")[0]
+    return DESCRIPTION_TOKEN.sub(lambda m: escape(m[0]) if m["html"] else m[0], text)
 
 
 def render_tool(tool: dict[str, Any]) -> str:
@@ -121,7 +135,7 @@ def write_reference(docs: Path, tools: list[dict[str, Any]], tag: str, commit: s
         if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
             raise ValueError(f"Unexpected MCP tool name: {name!r}")
         (reference / f"{name}.md").write_text(render_tool(tool), encoding="utf-8")
-        description = tool_description(tool).partition("\n")[0]
+        description = tool_description(tool, summary=True)
         index.append(f"- [`{name}`]({name}.md) {description}")
     index_path.write_text("\n".join(index) + "\n", encoding="utf-8")
     (reference / "tools.json").write_text(
