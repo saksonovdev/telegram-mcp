@@ -49,6 +49,36 @@ def json_block(schema: dict[str, Any]) -> str:
     return "````json\n" + json.dumps(schema, indent=2, ensure_ascii=False) + "\n````"
 
 
+# Markdown escapes code spans itself. Only a complete pair of backtick
+# runs of the same length protects its contents from HTML escaping here.
+DESCRIPTION_TOKEN = re.compile(
+    r"""
+    \\[\\`]                      # Escaped backslash or backtick
+    | (?P<ticks>`+)(?!`)         # Opening delimiter
+      (?:[^\n]|\n(?![ \t]*\n))*? # Allow line breaks within a paragraph
+      (?<!`)(?P=ticks)(?!`)      # Matching closing delimiter
+    | (?P<unmatched>`+)
+    | (?P<html>[&<>])
+    """,
+    re.VERBOSE,
+)
+
+
+def tool_description(tool: dict[str, Any], *, summary: bool = False) -> str:
+    text = cleandoc(tool.get("description", ""))
+    if summary:
+        # A span closed on a later line is incomplete in the one-line index.
+        text = text.partition("\n")[0]
+
+    def render(match: re.Match[str]) -> str:
+        if match["unmatched"]:
+            # Prevent Python-Markdown from pairing just part of this run.
+            return "&#96;" * len(match[0])
+        return escape(match[0]) if match["html"] else match[0]
+
+    return DESCRIPTION_TOKEN.sub(render, text)
+
+
 def render_tool(tool: dict[str, Any]) -> str:
     name = tool["name"]
     schema = tool["inputSchema"]
@@ -56,7 +86,7 @@ def render_tool(tool: dict[str, Any]) -> str:
     sections = [
         f"# `{name}`",
         "[← All MCP tools](index.md)",
-        cleandoc(tool.get("description", "")),
+        tool_description(tool),
     ]
 
     annotations = tool.get("annotations", {})
@@ -94,15 +124,15 @@ def render_tool(tool: dict[str, Any]) -> str:
 
 def write_reference(docs: Path, tools: list[dict[str, Any]], tag: str, commit: str) -> None:
     reference = docs / "reference"
-    reference.mkdir()
-    revision_url = f"https://github.com/chigwell/telegram-mcp/tree/{commit}"
+    index_path = reference / "index.md"
+    revision_url = f"https://github.com/saksonovdev/telegram-mcp/tree/{commit}"
     version = (
-        f"[`{tag}`](https://github.com/chigwell/telegram-mcp/releases/tag/{tag})"
+        f"[`{tag}`](https://github.com/saksonovdev/telegram-mcp/releases/tag/{tag})"
         if tag
         else "Development snapshot"
     )
     index = [
-        "# MCP tools",
+        index_path.read_text(encoding="utf-8").rstrip(),
         "",
         f"{version} · [source `{commit[:7]}`]({revision_url}) · {len(tools)} tools",
         "",
@@ -114,9 +144,9 @@ def write_reference(docs: Path, tools: list[dict[str, Any]], tag: str, commit: s
         if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
             raise ValueError(f"Unexpected MCP tool name: {name!r}")
         (reference / f"{name}.md").write_text(render_tool(tool), encoding="utf-8")
-        description = cleandoc(tool.get("description", "")).partition("\n")[0]
+        description = tool_description(tool, summary=True)
         index.append(f"- [`{name}`]({name}.md) {description}")
-    (reference / "index.md").write_text("\n".join(index) + "\n", encoding="utf-8")
+    index_path.write_text("\n".join(index) + "\n", encoding="utf-8")
     (reference / "tools.json").write_text(
         json.dumps({"tools": tools}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
@@ -133,9 +163,17 @@ def write_releases(docs: Path, releases: list[dict[str, Any]]) -> None:
     page_size = 15
     pages = [releases[i : i + page_size] for i in range(0, len(releases), page_size)] or [[]]
     names = ["index.md", *(f"page-{i}.md" for i in range(2, len(pages) + 1))]
-    github = "https://github.com/chigwell/telegram-mcp/releases"
+    github = "https://github.com/saksonovdev/telegram-mcp/releases"
     for index, page in enumerate(pages):
-        lines = ["# Releases", "", f"[View releases on GitHub]({github})", ""]
+        lines = [
+            "# Server releases",
+            "",
+            "[TG_AITool releases](https://github.com/saksonovdev/tg-aitool/releases) "
+            "pair a CLI tag with a server commit.",
+            "",
+            f"[Standalone server releases on GitHub]({github})",
+            "",
+        ]
         if page:
             lines.append("<ul>")
             for release in page:

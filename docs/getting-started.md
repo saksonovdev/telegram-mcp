@@ -1,13 +1,15 @@
 # Getting started
 
+These steps install a standalone server with all tools available by default. For Android and RikkaHub, use the [restricted TG_AITool profile](tg-aitool.md). Keep each installation's credentials and session separate.
+
 You need Python 3.11 or later, [uv](https://docs.astral.sh/uv/getting-started/installation/), and a Telegram account. Get your API ID and API hash from [Telegram's developer portal](https://my.telegram.org/apps).
 
 ## Install the server
 
 ```sh
-git clone https://github.com/chigwell/telegram-mcp.git
+git clone https://github.com/saksonovdev/telegram-mcp.git
 cd telegram-mcp
-uv sync
+uv sync --locked
 cp .env.example .env
 ```
 
@@ -34,4 +36,4 @@ For a local stdio client, configure the command and arguments below. Replace the
 }
 ```
 
-See the [repository README](https://github.com/chigwell/telegram-mcp#readme) for Claude Desktop extensions, Codex, Docker, and persistent sessions.
+See the [repository README](https://github.com/saksonovdev/telegram-mcp#readme) for Claude Desktop extensions, Codex, Docker, and persistent sessions.
