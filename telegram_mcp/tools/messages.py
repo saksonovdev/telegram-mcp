@@ -871,12 +871,17 @@ async def get_messages(
             missing = [message_id for message_id in wanted if message_id not in by_id]
             messages = [by_id[message_id] for message_id in wanted if message_id in by_id]
         else:
-            messages = await cl.get_messages(
-                entity,
-                limit=page_size,
-                add_offset=(page - 1) * page_size,
-                **topic_thread_kwargs(entity, effective),
-            )
+            # Adapted from chigwell/telegram-mcp#726. Telethon reapplies add_offset
+            # on every 100-item chunk. Anchor once, after all access checks.
+            thread = topic_thread_kwargs(entity, effective)
+            skip = (page - 1) * page_size
+            start = {"add_offset": skip}
+            if skip and page_size > 100:
+                anchor = await cl.get_messages(entity, limit=1, add_offset=skip - 1, **thread)
+                if not anchor:
+                    return "No messages found for this page."
+                start = {"offset_id": anchor[0].id}
+            messages = await cl.get_messages(entity, limit=page_size, **start, **thread)
             messages = keep_allowed_topics(messages, effective)
         if not messages:
             if missing:
