@@ -1,6 +1,6 @@
 # Configuration
 
-Set options in `.env` at the repository root or in the environment of the MCP process. The [example environment file](https://github.com/chigwell/telegram-mcp/blob/main/.env.example) describes available variables.
+For a standalone server, set options in `.env` at the repository root or in the environment of the MCP process. The [example environment file](https://github.com/saksonovdev/telegram-mcp/blob/main/.env.example) describes available variables. On Android, [TG_AITool](tg-aitool.md) manages the environment for `tgai start`.
 
 ## Separate server configurations
 

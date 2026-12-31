@@ -49,6 +49,13 @@ def json_block(schema: dict[str, Any]) -> str:
     return "````json\n" + json.dumps(schema, indent=2, ensure_ascii=False) + "\n````"
 
 
+def tool_description(tool: dict[str, Any]) -> str:
+    # Show Telegram HTML examples and <placeholders> literally. Markdown
+    # already escapes the contents of inline code such as `<first_root>`.
+    parts = cleandoc(tool.get("description", "")).split("`")
+    return "`".join(part if i % 2 else escape(part, quote=False) for i, part in enumerate(parts))
+
+
 def render_tool(tool: dict[str, Any]) -> str:
     name = tool["name"]
     schema = tool["inputSchema"]
@@ -56,7 +63,7 @@ def render_tool(tool: dict[str, Any]) -> str:
     sections = [
         f"# `{name}`",
         "[← All MCP tools](index.md)",
-        cleandoc(tool.get("description", "")),
+        tool_description(tool),
     ]
 
     annotations = tool.get("annotations", {})
@@ -95,9 +102,9 @@ def render_tool(tool: dict[str, Any]) -> str:
 def write_reference(docs: Path, tools: list[dict[str, Any]], tag: str, commit: str) -> None:
     reference = docs / "reference"
     reference.mkdir()
-    revision_url = f"https://github.com/chigwell/telegram-mcp/tree/{commit}"
+    revision_url = f"https://github.com/saksonovdev/telegram-mcp/tree/{commit}"
     version = (
-        f"[`{tag}`](https://github.com/chigwell/telegram-mcp/releases/tag/{tag})"
+        f"[`{tag}`](https://github.com/saksonovdev/telegram-mcp/releases/tag/{tag})"
         if tag
         else "Development snapshot"
     )
@@ -114,7 +121,7 @@ def write_reference(docs: Path, tools: list[dict[str, Any]], tag: str, commit: s
         if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
             raise ValueError(f"Unexpected MCP tool name: {name!r}")
         (reference / f"{name}.md").write_text(render_tool(tool), encoding="utf-8")
-        description = cleandoc(tool.get("description", "")).partition("\n")[0]
+        description = tool_description(tool).partition("\n")[0]
         index.append(f"- [`{name}`]({name}.md) {description}")
     (reference / "index.md").write_text("\n".join(index) + "\n", encoding="utf-8")
     (reference / "tools.json").write_text(
@@ -133,9 +140,17 @@ def write_releases(docs: Path, releases: list[dict[str, Any]]) -> None:
     page_size = 15
     pages = [releases[i : i + page_size] for i in range(0, len(releases), page_size)] or [[]]
     names = ["index.md", *(f"page-{i}.md" for i in range(2, len(pages) + 1))]
-    github = "https://github.com/chigwell/telegram-mcp/releases"
+    github = "https://github.com/saksonovdev/telegram-mcp/releases"
     for index, page in enumerate(pages):
-        lines = ["# Releases", "", f"[View releases on GitHub]({github})", ""]
+        lines = [
+            "# Server releases",
+            "",
+            "[TG_AITool releases](https://github.com/saksonovdev/tg-aitool/releases) "
+            "pair a CLI tag with a server commit.",
+            "",
+            f"[Standalone server releases on GitHub]({github})",
+            "",
+        ]
         if page:
             lines.append("<ul>")
             for release in page:

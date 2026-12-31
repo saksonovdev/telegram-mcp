@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Установка в Termux, вход, меню или обновление
+    url: https://github.com/saksonovdev/tg-aitool/issues
+    about: Управление сессией и настройка разрешений относятся к CLI tg-aitool.

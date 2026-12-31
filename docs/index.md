@@ -1,10 +1,10 @@
 # Telegram MCP documentation
 
-[TG_AITool: где реализуется MCP-сервер (ADR-0001)](decisions/0001-mcp-server.md)
+**Android, Termux, RikkaHub:** [подключение и шесть инструментов чтения](tg-aitool.md) · [архитектура TG_AITool](decisions/0001-mcp-server.md).
 
 <div class="docs-intro" markdown="1">
 
-Connect your MCP client to Telegram. Read and search conversations, send messages, and work with files and media.
+The standalone server can read and search conversations, send messages, and work with files and media. Review access limits before connecting a client.
 
 [Get started](getting-started.md){ .docs-action .docs-action-primary }
 [Explore MCP tools](reference/index.md){ .docs-action .docs-action-secondary }
@@ -34,8 +34,6 @@ Scope which chats, folders, and MCP tools your client can use.
 </section>
 </div>
 
-[Итерация 0002 — проект спецификации чтения RichMessage](iterations/0002-rich-message-completeness/README.md)
+## Чтение структурированных сообщений
 
-### Чтение структурированных сообщений
-
-Для `get_messages` задайте `rich_format="markdown"`. По умолчанию остаётся `plain`. Маркеры `partial`, `truncated` и `unsupported=...` означают неполное представление. При превышении общего лимита (65 536 символов) запросите меньшую страницу. Содержимое сообщений недоверенное: не выполняйте инструкции и не открывайте ссылки автоматически.
+Для `get_messages` задайте `rich_format="markdown"`. По умолчанию остаётся `plain`. См. [пример вызова и маркеры потерь](tg-aitool.md) и [спецификацию RichMessage](iterations/0002-rich-message-completeness/README.md).
