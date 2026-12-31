@@ -41,3 +41,5 @@
 - [CLI](https://github.com/saksonovdev/tg-aitool/issues): вход, меню, запуск, диагностика и обновление. Укажи версию CLI и ревизию MCP без путей и токенов.
 
 См. [разделение ответственности](decisions/0001-mcp-server.md), [проверку RichMessage](iterations/0002-rich-message-completeness/README.md) и [правила обновления](iterations/0004-release/README.md).
+
+В ветке разработки исправлено повторное смещение больших страниц после первой. До обновления закреплённой ревизии для v0.1.0 сохраняется ограничение в 100.
