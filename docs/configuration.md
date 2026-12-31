@@ -34,7 +34,7 @@ for each process and configure a separate listening port for each one.
 - **Streamable HTTP** allows multiple clients to use a long-running server. Start it with `uv run telegram-mcp --transport http` and configure `TELEGRAM_MCP_HTTP_TOKEN` for clients connecting remotely.
 - **SSE** supports clients that still use the legacy HTTP transport. Select it with `--transport sse`.
 
-See the [transport configuration](https://github.com/chigwell/telegram-mcp#transports) for the endpoint and client setup.
+See the [transport configuration](https://github.com/saksonovdev/telegram-mcp#transports) for the endpoint and client setup.
 
 ## Tool and data access
 
@@ -48,7 +48,7 @@ See the [transport configuration](https://github.com/chigwell/telegram-mcp#trans
 | `TELEGRAM_LOCAL_STREAM_GRANT` | Absolute path to a private, short-lived grant for [local media transfers](#local-media-transfers). Leave unset to disable transfers. |
 | `TELEGRAM_ALLOW_PRIVATE_WEBHOOKS` | Set to `1` to let MCP Events webhook callbacks target LAN/private hosts (plain `http` or `https` on any port). Off by default: callbacks must be public HTTPS on port 443. Only enable on trusted networks. |
 
-The [tool reference](reference/index.md) lists the tools registered by the server. Your client sees the subset permitted by the server configuration.
+The [tool reference](reference/index.md) explains how to list every tool registered by the server. Your client sees the subset permitted by the server configuration.
 
 ## Mini Apps
 

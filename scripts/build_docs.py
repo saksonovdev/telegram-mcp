@@ -101,7 +101,7 @@ def render_tool(tool: dict[str, Any]) -> str:
 
 def write_reference(docs: Path, tools: list[dict[str, Any]], tag: str, commit: str) -> None:
     reference = docs / "reference"
-    reference.mkdir()
+    index_path = reference / "index.md"
     revision_url = f"https://github.com/saksonovdev/telegram-mcp/tree/{commit}"
     version = (
         f"[`{tag}`](https://github.com/saksonovdev/telegram-mcp/releases/tag/{tag})"
@@ -109,7 +109,7 @@ def write_reference(docs: Path, tools: list[dict[str, Any]], tag: str, commit: s
         else "Development snapshot"
     )
     index = [
-        "# MCP tools",
+        index_path.read_text(encoding="utf-8").rstrip(),
         "",
         f"{version} · [source `{commit[:7]}`]({revision_url}) · {len(tools)} tools",
         "",
@@ -123,7 +123,7 @@ def write_reference(docs: Path, tools: list[dict[str, Any]], tag: str, commit: s
         (reference / f"{name}.md").write_text(render_tool(tool), encoding="utf-8")
         description = tool_description(tool).partition("\n")[0]
         index.append(f"- [`{name}`]({name}.md) {description}")
-    (reference / "index.md").write_text("\n".join(index) + "\n", encoding="utf-8")
+    index_path.write_text("\n".join(index) + "\n", encoding="utf-8")
     (reference / "tools.json").write_text(
         json.dumps({"tools": tools}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )

@@ -160,7 +160,7 @@ Security checks run Bandit on shipped code and compare locked dependencies again
 
 Product releases are managed by [tg-aitool](https://github.com/saksonovdev/tg-aitool/releases). See the [paired release policy](docs/iterations/0004-release/README.md) before changing the server revision.
 
-Build the searchable tool reference from the registered tools with `uv run --locked --no-dev --group docs python scripts/build_docs.py`.
+Build the [searchable tool reference](docs/reference/index.md) from the registered tools with `uv run --locked --no-dev --group docs python scripts/build_docs.py`.
 
 [Tool implementations](telegram_mcp/tools/) · [Upstream releases](https://github.com/chigwell/telegram-mcp/releases) · [Apache 2.0 license](LICENSE) · [Vendored Floodgate license](telegram_mcp/floodgate/rate_limiter.py)
 
