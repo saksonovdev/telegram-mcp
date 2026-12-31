@@ -1,3 +1,4 @@
+# Adapted from chigwell/telegram-mcp PR 726 (7348a1e), Apache-2.0; additional fork cases below.
 """get_messages pages of more than 100 messages after the first one.
 
 Telethon reads such a page in several requests of at most 100 and repeats
@@ -111,3 +112,34 @@ async def test_page_past_the_oldest_message_is_empty(history, page):
     result = await messages.get_messages(CHAT_ID, page=page, page_size=200)
 
     assert result == "No messages found for this page."
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("topic", [None, TOPIC_ID])
+@pytest.mark.parametrize("page", [2, 7, 8])
+async def test_markdown_and_plain_match(history, topic, page):
+    start = 1000 - (page - 1) * 150
+    expected = list(range(start, max(start - 150, 0), -1))
+    for mode in ("plain", "markdown"):
+        text = await messages.get_messages(
+            CHAT_ID, page=page, page_size=150, topic_id=topic, rich_format=mode
+        )
+        assert _ids(text) == expected
+        assert "truncated" not in text
+
+
+@pytest.mark.asyncio
+async def test_no_anchor_for_denied_topic(history, monkeypatch):
+    monkeypatch.setattr(messages, "get_allowed_topics", lambda *args: {TOPIC_ID})
+    result = await messages.get_messages(CHAT_ID, page=2, page_size=150, topic_id=TOPIC_ID + 1)
+    assert result and not _ids(result)
+    assert not history.requests
+
+
+@pytest.mark.asyncio
+async def test_large_markdown_response_marks_prefix(history, monkeypatch):
+    monkeypatch.setattr(messages.rich_renderer, "MAX_RESPONSE", 600)
+    text = await messages.get_messages(CHAT_ID, page=2, page_size=150, rich_format="markdown")
+    ids = _ids(text)
+    assert ids and ids == list(range(850, 850 - len(ids), -1))
+    assert "partial | truncated" in text and len(text) <= 600
