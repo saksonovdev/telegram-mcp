@@ -54,11 +54,13 @@ def json_block(schema: dict[str, Any]) -> str:
 DESCRIPTION_TOKEN = re.compile(
     r"""
     \\[\\`]                      # Escaped backslash or backtick
-    | (?<!`)(?P<ticks>`+)(?!`)   # Opening delimiter
-      .*? (?<!`)(?P=ticks)(?!`)  # Matching closing delimiter
+    | (?P<ticks>`+)(?!`)         # Opening delimiter
+      (?:[^\n]|\n(?![ \t]*\n))*? # Allow line breaks within a paragraph
+      (?<!`)(?P=ticks)(?!`)      # Matching closing delimiter
+    | (?P<unmatched>`+)
     | (?P<html>[&<>])
     """,
-    re.VERBOSE | re.DOTALL,
+    re.VERBOSE,
 )
 
 
@@ -67,7 +69,14 @@ def tool_description(tool: dict[str, Any], *, summary: bool = False) -> str:
     if summary:
         # A span closed on a later line is incomplete in the one-line index.
         text = text.partition("\n")[0]
-    return DESCRIPTION_TOKEN.sub(lambda m: escape(m[0]) if m["html"] else m[0], text)
+
+    def render(match: re.Match[str]) -> str:
+        if match["unmatched"]:
+            # Prevent Python-Markdown from pairing just part of this run.
+            return "&#96;" * len(match[0])
+        return escape(match[0]) if match["html"] else match[0]
+
+    return DESCRIPTION_TOKEN.sub(render, text)
 
 
 def render_tool(tool: dict[str, Any]) -> str:
