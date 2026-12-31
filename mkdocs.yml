@@ -1,8 +1,7 @@
 site_name: Telegram MCP
 site_description: Installation, configuration, and tool reference for Telegram MCP.
-site_url: https://docs.telegram-mcp.com/
-repo_name: chigwell/telegram-mcp
-repo_url: https://github.com/chigwell/telegram-mcp
+repo_name: saksonovdev/telegram-mcp
+repo_url: https://github.com/saksonovdev/telegram-mcp
 
 theme:
   name: shadcn
@@ -24,10 +23,21 @@ extra_css:
 
 nav:
   - index.md
-  - Getting started: getting-started.md
+  - TG_AITool (Android): tg-aitool.md
+  - Standalone server: getting-started.md
   - Configuration: configuration.md
   - MCP tools: reference/index.md
-  - Releases: releases/index.md
+  - Разработка TG_AITool:
+      - Архитектура: decisions/0001-mcp-server.md
+      - Выпуск пары: iterations/0004-release/README.md
+      - RichMessage:
+          - Обзор: iterations/0002-rich-message-completeness/README.md
+          - Исходное поведение: iterations/0002-rich-message-completeness/specification.md
+          - Матрица блоков: iterations/0002-rich-message-completeness/coverage.md
+          - Контракт: iterations/0002-rich-message-completeness/contracts.md
+          - Приёмка: iterations/0002-rich-message-completeness/acceptance.md
+  - TG_AITool releases: https://github.com/saksonovdev/tg-aitool/releases
+  - Server releases: releases/index.md
 
 not_in_nav: |
   /reference/*

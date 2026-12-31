@@ -1,0 +1,50 @@
+name: Ошибка сервера Telegram MCP
+description: Доступ, получение, порядок или формат сообщений в форке saksonovdev
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Используй вымышленные сообщения и идентификаторы. Не публикуй переписку, реальные ссылки на посты,
+        данные аккаунта, `.session`, `.env`, заголовки авторизации, журналы и снимки экрана.
+        Для проблем установки в Termux и меню прав см. [tg-aitool](https://github.com/saksonovdev/tg-aitool/issues).
+  - type: dropdown
+    id: profile
+    attributes:
+      label: Как запущен сервер
+      options:
+        - tgai start в Termux
+        - Самостоятельный сервер (stdio)
+        - Самостоятельный сервер (HTTP)
+        - Тест с фикстурой
+        - Другое
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: SHA сервера, версии Telethon, Python и CLI (если известны)
+      description: Для tgai выпиши только Git-ревизии из `tgai version --verbose`. Для отдельной копии используй `git rev-parse --short HEAD`.
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Инструмент или этап
+      placeholder: get_messages, markdown, page=2, page_size=20
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Минимальный синтетический пример
+      description: Укажи, разрешены ли чат и тема, и как воспроизвести результат на тестовых данных.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Ожидаемый и фактический результат
+      description: Для структурированного поста укажи типы блоков и маркеры partial, truncated, unsupported (если есть).
+    validations:
+      required: true

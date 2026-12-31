@@ -1,13 +1,28 @@
+# telegram-mcp · сервер для TG_AITool
+
+Форк [chigwell/telegram-mcp](https://github.com/chigwell/telegram-mcp) для работы с Telegram из RikkaHub. В Termux начни с **[установки tg-aitool](https://github.com/saksonovdev/tg-aitool#readme)**. CLI получает совместимую версию сервера, настраивает доступ к выбранным чатам и запускает MCP на телефоне. Отдельно устанавливать сервер из PyPI не нужно: одноимённый пакет принадлежит другому проекту.
+
+| Сценарий | Доступ |
+|---|---|
+| `tgai start` на Android | Шесть инструментов чтения, явный список чатов, авторизация на `http://127.0.0.1:8765/mcp`. Выбор W в меню не включает отправку. |
+| Самостоятельный запуск сервера | По умолчанию доступны все зарегистрированные инструменты, включая запись. Ограничения настраиваются отдельно. Не используй одновременно с `tgai` одну сессию. |
+
+[Профиль и примеры чтения](docs/tg-aitool.md) · [План](ROADMAP.md) · [История](CHANGELOG.md) · [Разработка](AGENTS.md) · [Ошибки сервера](https://github.com/saksonovdev/telegram-mcp/issues)
+
+Для структурированных постов в `get_messages` доступен `rich_format="markdown"`. В [ревизии v0.1.0 продукта](https://github.com/saksonovdev/tg-aitool/blob/v0.1.0/release.json) при обходе истории выбирай одинаковый `page_size` до 100 включительно: [на больших страницах возможны пропуски](https://github.com/saksonovdev/telegram-mcp/issues/6).
+
+## Standalone server
+
+The following guide covers the full server inherited from upstream. For the restricted Termux profile, use [TG_AITool](docs/tg-aitool.md).
+
 <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=200&section=header&text=Telegram%20MCP%20Server&fontSize=50&fontAlignY=35&animation=fadeIn&fontColor=FFFFFF&descAlignY=55&descAlign=62" alt="Telegram MCP Server" width="100%" />
 </div>
 
 ![MCP Badge](https://badge.mcpx.dev)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green?style=flat-square)](https://opensource.org/licenses/Apache-2.0)
-[![Python Lint & Format Check](https://github.com/chigwell/telegram-mcp/actions/workflows/python-lint-format.yml/badge.svg)](https://github.com/chigwell/telegram-mcp/actions/workflows/python-lint-format.yml)
-[![Docker Build & Compose Validation](https://github.com/chigwell/telegram-mcp/actions/workflows/docker-build.yml/badge.svg)](https://github.com/chigwell/telegram-mcp/actions/workflows/docker-build.yml)
-
-# Telegram MCP
+[![Python Lint & Format Check](https://github.com/saksonovdev/telegram-mcp/actions/workflows/python-lint-format.yml/badge.svg)](https://github.com/saksonovdev/telegram-mcp/actions/workflows/python-lint-format.yml)
+[![Docker Build & Compose Validation](https://github.com/saksonovdev/telegram-mcp/actions/workflows/docker-build.yml/badge.svg)](https://github.com/saksonovdev/telegram-mcp/actions/workflows/docker-build.yml)
 
 Connect an MCP client to your Telegram account through Telethon. Search conversations, draft or send replies, inspect media, and manage chats, contacts, and folders.
 
@@ -29,9 +44,9 @@ Connect an MCP client to your Telegram account through Telethon. Search conversa
 Use Python 3.11+ and [uv](https://docs.astral.sh/uv/getting-started/installation/). Install from this repository. The `telegram-mcp` package on PyPI belongs to a different project.
 
 ```sh
-git clone https://github.com/chigwell/telegram-mcp.git
+git clone https://github.com/saksonovdev/telegram-mcp.git
 cd telegram-mcp
-uv sync
+uv sync --locked
 cp .env.example .env
 ```
 
@@ -103,7 +118,7 @@ Set these options in `.env` or the server process environment. The [example envi
 | Open a Mini App | [Inspect buttons](https://docs.telegram-mcp.com/reference/list_inline_buttons/) · [Open the selected app](https://docs.telegram-mcp.com/reference/press_inline_button/) · [Open a bot's app directly](https://docs.telegram-mcp.com/reference/open_mini_app/) · [Keep the view active](https://docs.telegram-mcp.com/reference/prolong_web_view/) |
 | Transfer large media over loopback HTTP | [Configure local transfers](docs/configuration.md#local-media-transfers) · [Stream an attachment](https://docs.telegram-mcp.com/reference/prepare_media_stream/) · [Send an MP4 document](https://docs.telegram-mcp.com/reference/send_local_document/) |
 
-The [MCP tool reference](https://docs.telegram-mcp.com/reference/) lists every registered tool with its parameters and input schema.
+The [upstream tool reference](https://docs.telegram-mcp.com/reference/) follows the original project. For the exact tools and schemas in this checkout, [build the reference locally](#development). The [Termux profile](docs/tg-aitool.md) exposes a subset.
 
 ### Background attachment downloads
 
@@ -143,18 +158,16 @@ The PR summary shows branch coverage for all shipped Python code. The 80% minimu
 
 Security checks run Bandit on shipped code and compare locked dependencies against the PR base with Trivy. Only newly introduced Critical package advisories fail the dependency check. The built production image has a separate informational report because Docker resolves `requirements.txt` independently of `uv.lock`.
 
-After the workflows are available on the default branch, require **Check Linting & Formatting**, **Pytest With Coverage**, **Build Docker Image (Multistage)** and **Security** in the main branch ruleset. Preserve the release deploy key bypass.
+Product releases are managed by [tg-aitool](https://github.com/saksonovdev/tg-aitool/releases). See the [paired release policy](docs/iterations/0004-release/README.md) before changing the server revision.
 
 Build the searchable tool reference from the registered tools with `uv run --locked --no-dev --group docs python scripts/build_docs.py`.
 
-[Tool implementations](telegram_mcp/tools/) · [Release history](https://github.com/chigwell/telegram-mcp/releases) · [Apache 2.0 license](LICENSE) · [Vendored Floodgate license](telegram_mcp/floodgate/rate_limiter.py)
+[Tool implementations](telegram_mcp/tools/) · [Upstream releases](https://github.com/chigwell/telegram-mcp/releases) · [Apache 2.0 license](LICENSE) · [Vendored Floodgate license](telegram_mcp/floodgate/rate_limiter.py)
 
-## Star History
+## Upstream star history
 
 [![Star History Chart](https://star-history.dera.page/svg?repos=chigwell/telegram-mcp&type=Date)](https://star-history.dera.page/#chigwell/telegram-mcp&Date)
 
-## Contributors
+## Upstream contributors
 
 [![Telegram MCP contributors](https://contrib.rocks/image?repo=chigwell/telegram-mcp)](https://github.com/chigwell/telegram-mcp/graphs/contributors)
-
-[План выпусков](ROADMAP.md) · [Изменения](CHANGELOG.md)
