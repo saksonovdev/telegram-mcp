@@ -9,7 +9,7 @@
 
 [Профиль и примеры чтения](docs/tg-aitool.md) · [План](ROADMAP.md) · [История](CHANGELOG.md) · [Разработка](AGENTS.md) · [Ошибки сервера](https://github.com/saksonovdev/telegram-mcp/issues)
 
-Для структурированных постов в `get_messages` доступен `rich_format="markdown"`. В [ревизии v0.1.0 продукта](https://github.com/saksonovdev/tg-aitool/blob/v0.1.0/release.json) при обходе истории выбирай одинаковый `page_size` до 100 включительно: [на больших страницах возможны пропуски](https://github.com/saksonovdev/telegram-mcp/issues/6).
+Для структурированных постов в `get_messages` доступен `rich_format="markdown"`. В [v0.1.1 продукта](https://github.com/saksonovdev/tg-aitool/releases/tag/v0.1.1) закреплена ревизия `204a481d5d64`, включающая [исправление больших страниц](https://github.com/saksonovdev/telegram-mcp/pull/8). Для [v0.1.0](https://github.com/saksonovdev/tg-aitool/blob/v0.1.0/release.json) остаётся ограничение: одинаковый `page_size` до 100 включительно.
 
 ## Standalone server
 

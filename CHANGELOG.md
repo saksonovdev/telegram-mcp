@@ -1,8 +1,11 @@
 # История изменений
 
-## В разработке
+## [TG_AITool v0.1.1](https://github.com/saksonovdev/tg-aitool/releases/tag/v0.1.1) · 01.01.2027
 
-- `get_messages`: при размере страницы больше 100 и page > 1 однократно пропустить предыдущие страницы. Проверить порядок ID в обычном чате и теме в обоих форматах. Не менять точечное чтение, права или лимиты. Релиз 0.1.0 остаётся на прежнем SHA.
+В [манифесте пары](https://github.com/saksonovdev/tg-aitool/blob/v0.1.1/release.json) закреплён сервер `204a481d5d64226687929708cb8a98c5c04f03b9`. Версия Python-пакета отслеживается отдельно.
+
+- `get_messages` исправлен для страниц длиннее 100 сообщений ([PR #8](https://github.com/saksonovdev/telegram-mcp/pull/8)): якорь ставится после проверки доступа, порядок сохраняется для `plain`, `markdown` и тем.
+- Документация профиля TG_AITool, справочник инструментов и формы отчёта обновлены в [PR #7](https://github.com/saksonovdev/telegram-mcp/pull/7).
 
 ## [TG_AITool v0.1.0](https://github.com/saksonovdev/tg-aitool/releases/tag/v0.1.0) · 30.12.2026
 
