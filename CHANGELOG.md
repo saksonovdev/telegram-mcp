@@ -1,5 +1,12 @@
 # История изменений
 
+## [TG_AITool v0.1.2](https://github.com/saksonovdev/tg-aitool/releases/tag/v0.1.2) · 01.01.2027
+
+В [манифесте пары](https://github.com/saksonovdev/tg-aitool/blob/v0.1.2/release.json) закреплён сервер `c78fdeb8388912708ba5ebd4954f1caf40ff831b`. Версия Python-пакета теперь `3.5.96`.
+
+- Сервер перебазирован на upstream `3.5.96`: включены 51 исправление upstream `3.5.74–3.5.96`, сохранены `rich_format="markdown"`, проверки доступа и тесты форка.
+- Из-за изменения версии пакета в `pyproject.toml` и `uv.lock` автоматическое обновление с v0.1.0 или v0.1.1 требует ручной миграции; чистая установка v0.1.2 выполняется по README CLI.
+
 ## [TG_AITool v0.1.1](https://github.com/saksonovdev/tg-aitool/releases/tag/v0.1.1) · 01.01.2027
 
 В [манифесте пары](https://github.com/saksonovdev/tg-aitool/blob/v0.1.1/release.json) закреплён сервер `204a481d5d64226687929708cb8a98c5c04f03b9`. Версия Python-пакета отслеживается отдельно.

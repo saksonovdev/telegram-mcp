@@ -1,6 +1,6 @@
 # Telegram в RikkaHub через TG_AITool
 
-Установка на Android начинается в [tg-aitool](https://github.com/saksonovdev/tg-aitool#readme). CLI загружает сервер из этого форка и выбирает ревизию по `release.json`. Для [v0.1.1](https://github.com/saksonovdev/tg-aitool/releases/tag/v0.1.1) это [204a481](https://github.com/saksonovdev/telegram-mcp/commit/204a481d5d64226687929708cb8a98c5c04f03b9), для [v0.1.0](https://github.com/saksonovdev/tg-aitool/releases/tag/v0.1.0) — [9eab660](https://github.com/saksonovdev/telegram-mcp/commit/9eab66007d5e3da70c740303c4d3af038eeae3db).
+Установка на Android начинается в [tg-aitool](https://github.com/saksonovdev/tg-aitool#readme). CLI загружает сервер из этого форка и выбирает ревизию по `release.json`. Для [v0.1.2](https://github.com/saksonovdev/tg-aitool/releases/tag/v0.1.2) это [c78fdeb](https://github.com/saksonovdev/telegram-mcp/commit/c78fdeb8388912708ba5ebd4954f1caf40ff831b), для [v0.1.1](https://github.com/saksonovdev/tg-aitool/releases/tag/v0.1.1) — [204a481](https://github.com/saksonovdev/telegram-mcp/commit/204a481d5d64226687929708cb8a98c5c04f03b9), для [v0.1.0](https://github.com/saksonovdev/tg-aitool/releases/tag/v0.1.0) — [9eab660](https://github.com/saksonovdev/telegram-mcp/commit/9eab66007d5e3da70c740303c4d3af038eeae3db).
 
 ## Проверка подключения
 
