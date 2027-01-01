@@ -1,6 +1,6 @@
 # Getting started
 
-These steps install a standalone server with all tools available by default. For Android and RikkaHub, use the [restricted TG_AITool profile](tg-aitool.md). Keep each installation's credentials and session separate.
+These steps install a standalone server with all tools available by default. For Android and RikkaHub, follow the [tg-aitool guide](https://github.com/saksonovdev/tg-aitool#readme). Keep each installation's credentials and session separate.
 
 You need Python 3.11 or later, [uv](https://docs.astral.sh/uv/getting-started/installation/), and a Telegram account. Get your API ID and API hash from [Telegram's developer portal](https://my.telegram.org/apps).
 

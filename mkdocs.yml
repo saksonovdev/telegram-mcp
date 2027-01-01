@@ -23,23 +23,23 @@ extra_css:
 
 nav:
   - index.md
-  - TG_AITool (Android): tg-aitool.md
-  - Standalone server: getting-started.md
+  - Getting started: getting-started.md
   - Configuration: configuration.md
+  - Чтение сообщений: messages.md
   - MCP tools: reference/index.md
-  - Разработка TG_AITool:
-      - Архитектура: decisions/0001-mcp-server.md
-      - Выпуск пары: iterations/0004-release/README.md
+  - Разработка сервера:
+      - Граница MCP: decisions/0001-mcp-server.md
+      - Совместимость: iterations/0004-release/README.md
       - RichMessage:
           - Обзор: iterations/0002-rich-message-completeness/README.md
           - Исходное поведение: iterations/0002-rich-message-completeness/specification.md
           - Матрица блоков: iterations/0002-rich-message-completeness/coverage.md
           - Контракт: iterations/0002-rich-message-completeness/contracts.md
           - Приёмка: iterations/0002-rich-message-completeness/acceptance.md
-  - TG_AITool releases: https://github.com/saksonovdev/tg-aitool/releases
   - Server releases: releases/index.md
 
 not_in_nav: |
+  /tg-aitool.md
   /reference/*
   /releases/page-*.md
 

@@ -1,6 +1,6 @@
 # Configuration
 
-For a standalone server, set options in `.env` at the repository root or in the environment of the MCP process. The [example environment file](https://github.com/saksonovdev/telegram-mcp/blob/main/.env.example) describes available variables. On Android, [TG_AITool](tg-aitool.md) manages the environment for `tgai start`.
+For a standalone server, set options in `.env` at the repository root or in the environment of the MCP process. The [example environment file](https://github.com/saksonovdev/telegram-mcp/blob/main/.env.example) describes available variables.
 
 ## Separate server configurations
 
@@ -52,32 +52,22 @@ The [tool reference](reference/index.md) explains how to list every tool registe
 
 ### Reading a post by URL
 
-The standalone server exposes `get_message_by_url` in `all` and `read-only` modes.
-Use `TELEGRAM_EXPOSED_TOOLS=none+get_message_by_url` to expose just this tool.
-The [six-tool `tgai start` profile](tg-aitool.md) excludes it.
+`get_message_by_url` is available in `all` and `read-only` modes. To expose just
+this tool and allow a single channel, set both options (fictional ID):
 
-Example calls with fictional data:
-
-```json
-{"url": "https://t.me/example_news/42", "account": "work"}
+```ini
+TELEGRAM_EXPOSED_TOOLS=none+get_message_by_url
+TELEGRAM_ALLOWED_CHAT_IDS=-1000000001001
 ```
 
-```json
-{"url": "https://t.me/c/1001/42"}
-```
+The selected account needs a numeric grant for the entire channel or supergroup,
+either explicitly or through an allowed folder. A public username alone grants
+no access. Blocked chats and topic-limited grants are refused before reading
+content. Specify `account` on multi-account servers.
 
-Specify `account` when multiple accounts are configured. The selected account must
-have a numeric grant for the entire channel or supergroup in `TELEGRAM_ALLOWED_CHAT_IDS`
-or through a selected folder. For the second example the signed chat ID is
-`-1000000001001`. Without a numeric grant the tool refuses the request, even for
-a public post. Blocked chats and topic-limited grants are refused before reading
-content: neither URL identifies a verifiable forum topic.
-
-Only direct HTTPS links in these two forms are supported. Query strings, fragments,
-invites, thread paths and comment links are invalid. The server parses the URL
-locally, verifies the chat with Telegram and requests the exact message ID.
-It returns one `get_messages` Markdown line, including any `partial`, `truncated`
-or `unsupported` markers. `Not found` applies only inside an authorized chat.
+Use `https://t.me/<username>/<message_id>` or `https://t.me/c/<channel_id>/<message_id>`
+without parameters or fragments. The server parses the URL locally and requests
+only that message ID. See [examples, errors and Markdown output](messages.md).
 
 ## Mini Apps
 
