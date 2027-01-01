@@ -1,6 +1,6 @@
 # Configuration
 
-For a standalone server, set options in `.env` at the repository root or in the environment of the MCP process. The [example environment file](https://github.com/saksonovdev/telegram-mcp/blob/main/.env.example) describes available variables. On Android, [TG_AITool](tg-aitool.md) manages the environment for `tgai start`.
+For a standalone server, set options in `.env` at the repository root or in the environment of the MCP process. The [example environment file](https://github.com/saksonovdev/telegram-mcp/blob/main/.env.example) describes available variables.
 
 ## Separate server configurations
 
@@ -49,6 +49,25 @@ See the [transport configuration](https://github.com/saksonovdev/telegram-mcp#tr
 | `TELEGRAM_ALLOW_PRIVATE_WEBHOOKS` | Set to `1` to let MCP Events webhook callbacks target LAN/private hosts (plain `http` or `https` on any port). Off by default: callbacks must be public HTTPS on port 443. Only enable on trusted networks. |
 
 The [tool reference](reference/index.md) explains how to list every tool registered by the server. Your client sees the subset permitted by the server configuration.
+
+### Reading a post by URL
+
+`get_message_by_url` is available in `all` and `read-only` modes. To expose just
+this tool and allow a single channel, set both options (fictional ID):
+
+```ini
+TELEGRAM_EXPOSED_TOOLS=none+get_message_by_url
+TELEGRAM_ALLOWED_CHAT_IDS=-1000000001001
+```
+
+The selected account needs a numeric grant for the entire channel or supergroup,
+either explicitly or through an allowed folder. A public username alone grants
+no access. Blocked chats and topic-limited grants are refused before reading
+content. Specify `account` on multi-account servers.
+
+Use `https://t.me/<username>/<message_id>` or `https://t.me/c/<channel_id>/<message_id>`
+without parameters or fragments. The server parses the URL locally and requests
+only that message ID. See [examples, errors and Markdown output](messages.md).
 
 ## Mini Apps
 

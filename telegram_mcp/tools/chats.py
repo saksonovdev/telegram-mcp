@@ -11,6 +11,7 @@ from telethon.errors import BotMethodInvalidError, ChatNotModifiedError, FloodWa
 from telethon.tl.tlobject import TLObject, TLRequest
 
 from telegram_mcp.runtime import *
+from telegram_mcp.message_links import RESERVED_LINK_PATHS
 from sanitize import MESSAGE_BODY_MAX_LENGTH
 from telegram_mcp.tools.messages import (
     get_media_label,
@@ -1335,31 +1336,6 @@ _USERNAME_LINK_RE = re.compile(
     r"(?:/[0-9]+)?/?(?:[?#].*)?",
     re.ASCII | re.DOTALL,
 )
-# Telegram link routes of the same shape that are not usernames.
-_RESERVED_LINK_PATHS = frozenset(
-    {
-        "addemoji",
-        "addlist",
-        "addstickers",
-        "addstyle",
-        "addtheme",
-        "auction",
-        "boost",
-        "call",
-        "confirmphone",
-        "contact",
-        "giftcode",
-        "invoice",
-        "joinchat",
-        "login",
-        "newbot",
-        "oauth",
-        "proxy",
-        "setlanguage",
-        "share",
-        "socks",
-    }
-)
 
 
 def normalize_username(username: str) -> str:
@@ -1375,7 +1351,7 @@ def normalize_username(username: str) -> str:
     if link:
         if link.group("preview"):
             return link.group("preview")
-        if link.group("name").lower() not in _RESERVED_LINK_PATHS:
+        if link.group("name").lower() not in RESERVED_LINK_PATHS:
             return link.group("name")
     for prefix in ("https://t.me/", "http://t.me/", "t.me/"):
         if clean.startswith(prefix):
