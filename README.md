@@ -11,7 +11,9 @@
 
 Connect an MCP client to your Telegram account through Telethon. Search conversations, draft or send replies, inspect media, and manage chats, contacts, and folders.
 
-Этот форк [chigwell/telegram-mcp](https://github.com/chigwell/telegram-mcp) добавляет [чтение поста по ссылке и Markdown для RichMessage](docs/messages.md). [Изменения сервера](CHANGELOG.md) · [План](ROADMAP.md) · [Ошибки](https://github.com/saksonovdev/telegram-mcp/issues)
+Этот форк [chigwell/telegram-mcp](https://github.com/chigwell/telegram-mcp) добавляет [чтение поста по ссылке и Markdown для RichMessage](docs/messages.md).
+
+[Отличия от upstream](#отличия-от-upstream) · [История изменений](CHANGELOG.md) · [План](ROADMAP.md) · [Ошибки](https://github.com/saksonovdev/telegram-mcp/issues)
 
 **Android и RikkaHub:** [установка, права и обновления в tg-aitool](https://github.com/saksonovdev/tg-aitool#readme). При самостоятельном запуске по инструкции ниже сервер по умолчанию открывает все инструменты, включая запись.
 
@@ -130,6 +132,31 @@ operator. Run one worker per root. Jobs do not resume automatically on restart.
 Two jobs can transfer concurrently. Documents of at least 1 MiB use up to
 four simultaneous part requests shared by the jobs. The existing synchronous
 `download_media` workflow is unchanged.
+
+## Отличия от upstream
+
+В [chigwell/telegram-mcp v3.5.96](https://github.com/chigwell/telegram-mcp/releases/tag/v3.5.96) зарегистрировано 184 инструмента, в форке — 185. Добавлен `get_message_by_url`, у `get_messages` появился необязательный параметр `rich_format`. Остальные схемы инструментов, версия Python-пакета и зависимости совпадают с upstream.
+
+| Доработка и PR форка | Что изменилось | Статус в upstream на 01.01.2027 |
+|---|---|---|
+| Markdown для RichMessage [#2][fork-rich] | `get_messages` с `rich_format="markdown"` восстанавливает заголовки, списки, цитаты, таблицы, ссылки и код. По умолчанию действует `plain`. | [PR #739 открыт][up-rich] |
+| Полнота ответа [#2][fork-rich] | `partial` отмечает неполный результат, `truncated` — обрезку, `unsupported=…` перечисляет неподдерживаемые типы блоков. | [PR #739 открыт][up-rich] |
+| [Лимиты RichMessage](docs/iterations/0002-rich-message-completeness/contracts.md) [#2][fork-rich] | На одно сообщение отводится до 32 уровней вложенности и 4 096 узлов. На весь ответ в Markdown — 65 536 символов. | [PR #739 открыт][up-rich] |
+| Страницы свыше 100 сообщений [#8](https://github.com/saksonovdev/telegram-mcp/pull/8) | Если в истории меньше сообщений, чем нужно пропустить, `get_messages` возвращает пустую страницу без второго запроса. | [Основное исправление принято в #726](https://github.com/chigwell/telegram-mcp/pull/726). Проверка конца истории добавлена в форке. |
+| Чтение по ссылке [#11][fork-url] | `get_message_by_url` читает один пост по прямой ссылке `t.me`. До чтения проверяет числовой ID и доступ ко всему чату, перед выдачей поста повторно проверяет права. | Только в форке |
+| Удалённые сообщения [#11][fork-url] | При чтении по ID и ссылке сервер распознаёт `MessageEmpty` и сообщает `Not found` в разрешённом чате. | Только в форке |
+| [Справочник инструментов](docs/reference/index.md) [#7](https://github.com/saksonovdev/telegram-mcp/pull/7) | Справочник ссылается на ревизию форка. HTML-примеры в описаниях отображаются как текст. | Для HTML-примеров [открыт PR #738][up-docs] |
+| Публикация [#5](https://github.com/saksonovdev/telegram-mcp/pull/5) | При слиянии в `main` работают проверки CI. Автоматический выпуск и публикация сайта upstream отключены. | Настройка форка |
+| [Регрессионные тесты](tests/) | Добавлены проверки Markdown, границ страниц, отказа в доступе до чтения поста по ссылке и сборки справочника. | Тесты Markdown и справочника входят в [#739][up-rich] и [#738][up-docs] |
+
+В [TG_AITool v0.1.2](https://github.com/saksonovdev/tg-aitool/blob/v0.1.2/release.json) доступны Markdown, маркеры потерь, лимиты и исправление пагинации. Чтение по ссылке и обработка `MessageEmpty` из [#11][fork-url] в эту версию не вошли.
+
+[Сравнить код форка с v3.5.96](https://github.com/chigwell/telegram-mcp/compare/v3.5.96...saksonovdev:main) · [Профиль `tgai start`](https://github.com/saksonovdev/tg-aitool/blob/main/docs/contracts.md)
+
+[fork-rich]: https://github.com/saksonovdev/telegram-mcp/pull/2
+[fork-url]: https://github.com/saksonovdev/telegram-mcp/pull/11
+[up-rich]: https://github.com/chigwell/telegram-mcp/pull/739
+[up-docs]: https://github.com/chigwell/telegram-mcp/pull/738
 
 ## Development
 
